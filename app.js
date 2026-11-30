@@ -30,6 +30,35 @@ app.get('/api/films/plus-long', (req, res) => {
     res.json(filmPlusLong);
 });
 
+app.get('/api/realisateurs', (req, res) => {
+    res.json(realisateurs);
+});
+
+app.get('/api/realisateurs/:id', (req, res) => {
+    const id = Number(req.params.id);
+    if (Number.isNaN(id)) {
+        return res.status(400).json({ message: "L'identifiant doit être un nombre" });
+    }
+    const realisateur = realisateurs.find(r => r.id === id);
+    if (!realisateur) {
+        return res.status(404).json({ message: 'Réalisateur introuvable' });
+    }
+    res.json(realisateur);
+});
+
+app.get('/api/realisateurs/:id/films', (req, res) => {
+    const id = Number(req.params.id);
+    if (Number.isNaN(id)) {
+        return res.status(400).json({ message: "L'identifiant doit être un nombre" });
+    }
+    const realisateur = realisateurs.find(r => r.id === id);
+    if (!realisateur) {
+        return res.status(404).json({ message: 'Réalisateur introuvable' });
+    }
+    const filmsDuRealisateur = films.filter(f => f.realisateurId === id);
+    res.json(filmsDuRealisateur);
+});
+
 app.get('/api/films/:id', (req, res) => {
     const id = Number(req.params.id);
     if (Number.isNaN(id)) {
