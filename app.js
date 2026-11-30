@@ -9,12 +9,25 @@ app.get('/', (req, res) => {
     res.send('Hello, Express');
 });
 
-app.get('/api/films', (req, res) => {
-    res.json(films);
-});
-
 app.listen(port, () => {
     console.log(`Serveur démarré sur http://localhost:${port}`);
+});
+
+app.get('/api/films/aleatoire', (req, res) => {
+    const index = randomInt(films.length);
+    res.json(films[index]); 
+});
+
+app.get('/api/films/nombre', (req, res) => {
+    res.json({ total: films.length });
+});
+
+app.get('/api/films/plus-long', (req, res) => {
+    const filmPlusLong = films.reduce((acc, film) => {
+        return (film.duree > acc.duree) ? film : acc;
+    }, films[0]);
+
+    res.json(filmPlusLong);
 });
 
 app.get('/api/films/:id', (req, res) => {
@@ -27,6 +40,25 @@ app.get('/api/films/:id', (req, res) => {
         return res.status(404).json({ message: 'Film non trouvé' });
     }
     res.json(film);
+});
+
+app.get('/api/films', (req, res) => {
+    const { genre, annee } = req.query;
+    let resultat = films;
+
+    if (genre) {
+        resultat = resultat.filter(f => f.genre === genre);
+    }
+
+    if (annee) {
+        const anneeNum = Number(annee);
+        if (Number.isNaN(anneeNum)) {
+            return res.status(400).json({ message: "L'année doit être un nombre" });
+        }
+        resultat = resultat.filter(f => f.annee === anneeNum);
+    }
+
+    res.json(resultat);
 });
 
 const realisateurs = [
