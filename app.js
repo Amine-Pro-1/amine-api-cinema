@@ -17,6 +17,18 @@ app.listen(port, () => {
     console.log(`Serveur démarré sur http://localhost:${port}`);
 });
 
+app.get('/api/films/:id', (req, res) => {
+    const id = Number(req.params.id);
+    if (Number.isNaN(id)) {
+        return res.status(400).json({ message: 'ID invalide not a number' });
+    }
+    const film = films.find(f => f.id === id);
+    if (!film) {
+        return res.status(404).json({ message: 'Film non trouvé' });
+    }
+    res.json(film);
+});
+
 const realisateurs = [
     { id: 1, nom: 'Christopher Nolan', pays: 'royaume-uni' },
     { id: 2, nom: 'Hayao Miyazaki', pays: 'japon' },
