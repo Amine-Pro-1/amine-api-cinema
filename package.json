@@ -1,0 +1,26 @@
+{
+  "name": "amine-api-cinema",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Amine-Pro-1/amine-api-cinema#readme",
+  "bugs": {
+    "url": "https://github.com/Amine-Pro-1/amine-api-cinema/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Amine-Pro-1/amine-api-cinema.git"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
