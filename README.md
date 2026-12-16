@@ -26,4 +26,6 @@ npm install
 npm start   # http://localhost:3001
 ```
 
-Les données sont écrites dans le code. Le projet suivant, [API Pokédex](https://github.com/Amine-Pro-1/amine-api-pokedex), utilise une base MySQL.
+Les données sont écrites dans le code : aucune base de données ni mot de passe n'est nécessaire.
+
+Exemple : http://localhost:3001/api/films?genre=animation
